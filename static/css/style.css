@@ -422,3 +422,12 @@ footer {
         overflow-wrap: anywhere;
     }
 }
+.team-member.center {
+    color: #38bdf8;
+    font-weight: 800;
+}
+
+.team-member.other {
+    color: #d6b56d;
+    font-weight: 700;
+}
