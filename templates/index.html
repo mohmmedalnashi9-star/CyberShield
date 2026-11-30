@@ -10,7 +10,7 @@
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='css/style.css') }}">
-
+    
     <style>
         .security-result {
             margin: 45px auto;
@@ -55,6 +55,43 @@
         #scanButton:disabled {
             opacity: 0.7;
             cursor: wait;
+        }
+
+        /* Development Team */
+        .team-members {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            direction: ltr;
+            gap: 20px;
+            width: 100%;
+            margin-top: 25px;
+            padding: 18px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .team-member {
+            flex: 1;
+            text-align: center;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .team-member.center {
+            color: #38bdf8;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .team-members {
+                gap: 8px;
+            }
+
+            .team-member {
+                font-size: 11px;
+                overflow-wrap: anywhere;
+            }
         }
     </style>
 </head>
@@ -161,8 +198,6 @@
 
                 {% if result.malicious|int > 0 or result.suspicious|int > 0 %}
 
-                    <!-- Unsafe Result -->
-
                     <div class="result-content">
 
                         <h2 class="unsafe-text">
@@ -193,8 +228,6 @@
                     </div>
 
                 {% else %}
-
-                    <!-- Safe Result -->
 
                     <div class="result-content">
 
@@ -260,6 +293,23 @@
         <p>
             الجامعة الإسلامية
         </p>
+
+        <!-- Development Team -->
+        <div class="team-members">
+
+            <div class="team-member">
+                Moamel Nizar Hani
+            </div>
+
+            <div class="team-member center">
+                Mohammed Mustafa Ali
+            </div>
+
+            <div class="team-member">
+                Sajad Ghassan Abd Noor
+            </div>
+
+        </div>
 
     </footer>
 
