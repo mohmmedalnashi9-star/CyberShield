@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CyberShield - فحص الروابط</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        .security-result {
+            margin: 45px auto;
+            text-align: center;
+            direction: rtl;
+        }
+
+        .result-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 25px;
+            direction: rtl;
+        }
+
+        .result-triangle {
+            width: 65px;
+            height: 60px;
+            flex-shrink: 0;
+        }
+
+        .safe-text {
+            color: #20e879;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .unsafe-text {
+            color: #ff3434;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 0;
+        }
+
+        .error-message {
+            color: #ff5555;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        #scanButton:disabled {
+            opacity: 0.7;
+            cursor: wait;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar">
+
+        <div class="university-brand">
+
+            <img
+                src="{{ url_for('static', filename='images/logo.png') }}"
+                alt="شعار الجامعة"
+                class="university-logo"
+            >
+
+            <div class="university-info">
+                <h3>الجامعة الإسلامية</h3>
+                <p>الهندسة التقنية</p>
+                <p>الأمن السيبراني</p>
+            </div>
+
+        </div>
+
+        <nav>
+            <a href="#home">الرئيسية</a>
+            <a href="#scanner">فحص الروابط</a>
+            <a href="#about">حول المشروع</a>
+        </nav>
+
+    </header>
+
+
+    <!-- Main -->
+    <main id="home">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="project-badge">
+                    🟢 نظام تحليل أمن الروابط
+                </span>
+
+                <h1>
+                    احمِ نفسك من
+                    <span>الروابط الضارة</span>
+                </h1>
+
+                <p class="hero-description">
+                    افحص الروابط واكتشف المواقع المشبوهة
+                    ومحاولات التصيد الإلكتروني باستخدام تقنيات الأمن السيبراني.
+                </p>
+
+            </div>
+
+
+            <!-- URL Scanner -->
+            <div class="scanner-box" id="scanner">
+
+                <form method="POST" action="/">
+
+                    <label for="urlInput">
+                        أدخل الرابط المراد فحصه
+                    </label>
+
+                    <div class="input-group">
+
+                        <input
+                            type="url"
+                            id="urlInput"
+                            name="url"
+                            placeholder="https://example.com"
+                            value="{{ request.form.get('url', '') }}"
+                            dir="ltr"
+                            required
+                        >
+
+                        <button
+                            type="submit"
+                            id="scanButton"
+                        >
+                            افحص الآن
+                        </button>
+
+                    </div>
+
+                </form>
+
+                {% if error %}
+                <div class="error-message">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- ONE RESULT ONLY -->
+            {% if result %}
+
+            <section class="security-result">
+
+                {% if result.malicious|int > 0 or result.suspicious|int > 0 %}
+
+                    <!-- Unsafe Result -->
+
+                    <div class="result-content">
+
+                        <h2 class="unsafe-text">
+                            الرابط غير آمن
+                        </h2>
+
+                        <svg
+                            class="result-triangle"
+                            viewBox="0 0 64 60"
+                        >
+
+                            <path
+                                d="M32 3 L61 55 H3 Z"
+                                fill="#DC2626"
+                            />
+
+                            <text
+                                x="32"
+                                y="44"
+                                text-anchor="middle"
+                                fill="white"
+                                font-size="31"
+                                font-weight="bold"
+                            >!</text>
+
+                        </svg>
+
+                    </div>
+
+                {% else %}
+
+                    <!-- Safe Result -->
+
+                    <div class="result-content">
+
+                        <h2 class="safe-text">
+                            الرابط آمن
+                        </h2>
+
+                        <svg
+                            class="result-triangle"
+                            viewBox="0 0 64 60"
+                        >
+
+                            <path
+                                d="M32 3 L61 55 H3 Z"
+                                fill="#16C765"
+                            />
+
+                            <text
+                                x="32"
+                                y="44"
+                                text-anchor="middle"
+                                fill="white"
+                                font-size="31"
+                                font-weight="bold"
+                            >?</text>
+
+                        </svg>
+
+                    </div>
+
+                {% endif %}
+
+            </section>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- About -->
+        <section id="about" class="about-section">
+
+            <h2>حول المشروع</h2>
+
+            <p>
+                CyberShield هو نظام لفحص الروابط الإلكترونية
+                والكشف عن الروابط الضارة والمشبوهة
+                باستخدام خدمة VirusTotal.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            CyberShield - Cybersecurity Engineering
+        </p>
+
+        <p>
+            الجامعة الإسلامية
+        </p>
+
+    </footer>
+
+
+    <!-- Button Script -->
+    <script>
+
+        const form = document.querySelector(".scanner-box form");
+
+        const button = document.getElementById("scanButton");
+
+        form.addEventListener("submit", function(event) {
+
+            if (!form.checkValidity()) {
+                return;
+            }
+
+            button.disabled = true;
+
+            button.textContent = "جاري الفحص...";
+
+        });
+
+        window.addEventListener("pageshow", function() {
+
+            button.disabled = false;
+
+            button.textContent = "افحص الآن";
+
+        });
+
+    </script>
+
+</body>
+</html>
